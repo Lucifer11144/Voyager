@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wanderly — Find your way, beautifully</title>
+<title>shadelink — Find your way, beautifully</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ const STATS = [[2.4, 1, 'M+', 'Explorers worldwide'], [190, 0, '+', 'Countries m
 const FEATURES = [['⌖', 'Turn-by-turn clarity', 'Simple directions that make sense at a glance, even when your hands are full.'], ['✦', 'Curated places', 'Find the coffee, view, or quiet corner that locals would actually recommend.'], ['↝', 'Easy detours', 'Make room for the unexpected without losing your way back home.'], ['◌', 'Works offline', 'Save an area before you leave. Your map is ready when the signal is not.']];
 const CHECKS = ['Beautiful maps that are easy to read', 'Routes that match your mood', 'Private by default, always'];
 const STEPS = [['Plan the scenic way', 'Turn-by-turn clarity that matches your mood, with easy detours when something catches your eye.'], ['Discover as you go', 'Curated places: the coffee, view or quiet corner that locals would actually recommend.'], ['Stay present, even offline', 'Save an area before you leave. Your location stays on your device, always.']];
-const FAQS = [['Is Wanderly free to download?', 'Yes. Wanderly is free to download, with optional features available for people who want a little more from their map.'], ['Can I use it without a signal?', 'Absolutely. Download maps for your next adventure and use them offline whenever you need to.'], ['Does Wanderly track my location?', "Your location stays on your device. We don't sell your movement data, and privacy controls are always easy to find."], ['Where can I get the app?', 'Wanderly is available for iOS and Android. Choose your platform below to start exploring.']];
+const FAQS = [['Is shadelink free to download?', 'Yes. shadelink is free to download, with optional features available for people who want a little more from their map.'], ['Can I use it without a signal?', 'Absolutely. Download maps for your next adventure and use them offline whenever you need to.'], ['Does shadelink track my location?', "Your location stays on your device. We don't sell your movement data, and privacy controls are always easy to find."], ['Where can I get the app?', 'shadelink is available for iOS and Android. Choose your platform below to start exploring.']];
 
 function Reveal({ as: T = 'div', i = 0, v, className = '', children, ...rest }) {
   const ref = useRef(), [on, setOn] = useState(false);
@@ -133,7 +133,7 @@ function Counter({ end, dec, suf }) {
 function Nav({ sc, theme, setTheme }) {
   const [open, setOpen] = useState(false);
   return html`<header className=${'nav' + (sc ? ' sc' : '')}><div className="wrap"><div className="nav-in gl">
-    <a href="#top" className="brand"><span className="mark"></span>wanderly</a>
+    <a href="#top" className="brand"><span className="mark"></span>shadelink</a>
     <button className="menu" aria-label="Toggle navigation" aria-expanded=${open} onClick=${() => setOpen(!open)}>☰</button>
     <nav className=${'links' + (open ? ' open' : '')} aria-label="Main navigation">
       ${LINKS.map(([h, t]) => html`<a key=${h} href=${h} onClick=${() => setOpen(false)}>${t}</a>`)}
@@ -148,7 +148,7 @@ function Hero() {
     <div>
       <${Reveal} className="chip gl"><span className="eyebrow">A better way to wander</span><//>
       <${Reveal} as="h1" i=${1}>Find your way, <span className="grad">beautifully.</span><//>
-      <${Reveal} as="p" i=${2}>Wanderly turns every trip into a story worth telling. Clear directions, curious detours, and the confidence to go a little further.<//>
+      <${Reveal} as="p" i=${2}>shadelink turns every trip into a story worth telling. Clear directions, curious detours, and the confidence to go a little further.<//>
       <${Reveal} className="acts" i=${3}><${Btn} href="#download">Download the app <i>↗</i><//><${Btn} cls="ghost" href="#story">See how it works <i>↓</i><//><//>
     </div>
     <${Reveal} v="zoom" i=${2}><div className="stage" aria-label="Illustration of a map route" onPointerMove=${mv} onPointerLeave=${lv}><div className="scene">
@@ -214,9 +214,9 @@ function App() {
       </div></section>
       <section className="sec" style=${{ paddingBottom: 0 }}><div className="wrap intro">
         <${Reveal}><div className="eyebrow">Made for the moment</div><//><${Reveal} as="h2" i=${1}>Less screen time. <span className="grad">More here and now.</span><//>
-        <${Reveal} as="p" i=${2}>We believe navigation should feel like a gentle nudge, not a stream of instructions. Wanderly gives you just enough information to stay present on the journey.<//>
+        <${Reveal} as="p" i=${2}>We believe navigation should feel like a gentle nudge, not a stream of instructions. shadelink gives you just enough information to stay present on the journey.<//>
         <${Reveal} className="chips" i=${3}>${CHECKS.map(c => html`<span className="gl" key=${c}>✓ ${c}</span>`)}<//>
-        <${Reveal} i=${4}><${Btn} href="#download">Explore Wanderly <i>↗</i><//><//>
+        <${Reveal} i=${4}><${Btn} href="#download">Explore shadelink <i>↗</i><//><//>
       </div></section>
       <section className="story" id="story"><div className="wrap pin">
         <${Phone} step=${step} />
@@ -224,17 +224,17 @@ function App() {
       </div></section>
       <section className="sec quote"><div className="wrap"><${Reveal}><div className="eyebrow">A little perspective</div><//>
         <${Reveal} as="h2" i=${1} v="zoom">“The best part of getting lost is discovering <span className="grad">where you actually wanted to go.</span>”<//>
-        <${Reveal} as="cite" i=${2}>— The Wanderly field notes<//></div></section>
+        <${Reveal} as="cite" i=${2}>— The shadelink field notes<//></div></section>
       <section className="sec" id="faq" style=${{ paddingTop: 20 }}><div className="wrap fq">
         <${Reveal}><div className="eyebrow">Good to know</div><h2 style=${{ margin: '10px 0 40px' }}>Questions, answered.</h2><//>
         ${FAQS.map(([q, a], i) => html`<${Reveal} as="details" className="gl" open=${i === 0} i=${i} key=${q}><summary>${q}</summary><p>${a}</p><//>`)}
       </div></section>
       <section className="sec" id="download" style=${{ paddingTop: 20 }}><div className="wrap"><${Reveal} v="zoom" className="cta gl">
         <div className="eyebrow">Your next story starts here</div><h2 style=${{ marginTop: 14 }}>Ready to take <span className="grad">the long way home?</span></h2>
-        <p>Download Wanderly and see what is waiting just around the corner.</p>
+        <p>Download shadelink and see what is waiting just around the corner.</p>
         <${Btn} href="https://apps.apple.com/" target="_blank" rel="noreferrer">Download for free <i>↗</i><//><//></div></section>
     </main>
-    <footer style=${{ position: 'relative', zIndex: 1 }}><div className="wrap ft"><a href="#top" className="brand"><span className="mark"></span>wanderly</a><span>© 2024 Wanderly. Made for going places.</span><div><a href="#features">Features</a><a href="#faq">Support</a><a href="#download">Download</a></div></div></footer>
+    <footer style=${{ position: 'relative', zIndex: 1 }}><div className="wrap ft"><a href="#top" className="brand"><span className="mark"></span>shadelink</a><span>© 2024 shadelink. Made for going places.</span><div><a href="#features">Features</a><a href="#faq">Support</a><a href="#download">Download</a></div></div></footer>
   <//>`;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
