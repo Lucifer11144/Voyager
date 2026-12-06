@@ -137,9 +137,64 @@
       .footer-links { margin-top: 17px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+    /* ---- Enhancements ---- */
+    ::selection { background: var(--lime); color: var(--ink); }
+    .progress { position: fixed; z-index: 10; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--lime), var(--orange)); }
+    .nav { position: fixed; transition: background .4s, backdrop-filter .4s, box-shadow .4s; }
+    .nav-inner { transition: height .4s; }
+    .nav.scrolled { background: rgba(26,62,49,.82); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+    .nav.scrolled .nav-inner { height: 66px; }
+    h1 em { color: var(--lime); font-style: italic; }
+    .hero::after { transform: translateY(calc(var(--sy, 0) * .25px)) rotate(calc(var(--sy, 0) * .02deg)); }
+    .map-card { transform: rotate(4deg) translateY(calc(var(--sy, 0) * -.07px)); }
+    .route { animation: draw 2.4s .7s cubic-bezier(.65,0,.25,1) both; }
+    .pin.two { animation: ping 2.2s 2.6s infinite; }
+    .live-dot { animation: pulse 2s infinite; }
+    .arrow { display: inline-block; transition: transform .25s; }
+    .button:hover .arrow { transform: translate(3px,-3px); }
+    .ticker { overflow: hidden; background: var(--lime); color: var(--green-dark); border-block: 1px solid rgba(26,62,49,.15); }
+    .ticker-track { display: flex; width: max-content; padding: 16px 0; animation: marquee 32s linear infinite; font: 500 12px 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .ticker-track span { padding: 0 26px; white-space: nowrap; }
+    .ticker-track span::after { content: '\2726'; margin-left: 52px; opacity: .55; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .stats { padding: 80px 0; background: var(--paper); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .stat b { display: block; font: 400 clamp(40px, 5vw, 64px)/1 var(--serif); letter-spacing: -.06em; color: var(--green); }
+    .stat span { display: block; margin-top: 10px; color: var(--muted); font: 500 11px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .feature { position: relative; overflow: hidden; }
+    .feature::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(215,239,107,.38), transparent 70%); pointer-events: none; }
+    .feature:hover::before { opacity: 1; }
+    .feature > * { position: relative; }
+    .feature:hover .feature-icon { background: var(--lime); transform: rotate(-8deg) scale(1.08); }
+    .feature-icon { transition: background .3s, transform .3s; }
+    .phone { transform: rotate(calc(-9deg + var(--pr, 0) * 1deg)); animation: phone-float 6s ease-in-out infinite; }
+    .phone-wrap::before { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+    .quote { position: relative; overflow: hidden; }
+    .quote::before { content: ''; position: absolute; width: 560px; height: 560px; top: -200px; right: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(215,239,107,.2), transparent 65%); transform: translateY(calc(var(--qy, 0) * 1px)); }
+    .quote .wrap { position: relative; }
+    .download { position: relative; overflow: hidden; }
+    .download::before { content: ''; position: absolute; width: 420px; height: 420px; left: -100px; bottom: -220px; border-radius: 50%; background: rgba(215,239,107,.45); }
+    .download .wrap { position: relative; }
+    .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), background .3s; transition-delay: var(--d, 0ms); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .feature.reveal.in:hover { transform: translateY(-5px); transition-delay: 0ms; transition-duration: .9s, .3s, .3s; }
+    .js .phone-wrap.reveal { transform: translateY(50px) scale(.94); }
+    .js .phone-wrap.reveal.in { transform: none; }
+    .js .phone-route { clip-path: inset(0 0 100% 0); transition: clip-path 1.8s .5s ease-in-out; }
+    .js .phone-wrap.in .phone-route { clip-path: inset(-5% -5% -5% -5%); }
+    @keyframes draw { from { clip-path: inset(-20% 100% -20% -10%); } to { clip-path: inset(-20% -10% -20% -10%); } }
+    @keyframes ping { 0% { box-shadow: 0 3px 9px #4e6750, 0 0 0 0 rgba(239,155,98,.7); } 100% { box-shadow: 0 3px 9px #4e6750, 0 0 0 22px rgba(239,155,98,0); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(215,239,107,.5); } 100% { box-shadow: 0 0 0 12px rgba(215,239,107,0); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes phone-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+    @media (max-width: 800px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; } }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .ticker-track { animation: none; } .js .phone-route { clip-path: none; } }
   </style>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="#top" class="brand"><span class="brand-mark"></span> wanderly</a>
@@ -155,7 +210,7 @@
       <div class="wrap">
         <div class="hero-copy">
           <div class="eyebrow" style="color: var(--lime)">A better way to wander</div>
-          <h1>Find your way, beautifully.</h1>
+          <h1>Find your way, <em>beautifully.</em></h1>
           <p>Shade Link turns every trip into a story worth telling. Clear directions, curious detours, and the confidence to go a little further.</p>
           <div class="actions"><a class="button primary" href="#download">Download the app <span class="arrow">↗</span></a><a class="button ghost" href="#story">See how it works <span class="arrow">↓</span></a></div>
         </div>
@@ -165,6 +220,15 @@
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Coffee spots</span><span>Hidden viewpoints</span><span>Night markets</span><span>Quiet trails</span><span>Bookshops</span><span>Rooftop bars</span><span>Sunrise routes</span><span>Street food</span><span>Local favorites</span><span>Coffee spots</span><span>Hidden viewpoints</span><span>Night markets</span><span>Quiet trails</span><span>Bookshops</span><span>Rooftop bars</span><span>Sunrise routes</span><span>Street food</span><span>Local favorites</span></div></div>
+
+    <section class="stats"><div class="wrap stats-grid">
+      <div class="stat"><b data-count="2.4" data-dec="1" data-suf="M+">0</b><span>Explorers worldwide</span></div>
+      <div class="stat"><b data-count="190" data-suf="+">0</b><span>Countries mapped</span></div>
+      <div class="stat"><b data-count="4.9" data-dec="1" data-suf="★">0</b><span>Average rating</span></div>
+      <div class="stat"><b data-count="0" data-suf="">0</b><span>Location data sold</span></div>
+    </div></section>
 
     <section class="features" id="features">
       <div class="wrap"><div class="section-head"><div><div class="eyebrow">Everything you need</div><h2>The map that gets out of your way.</h2></div><p>Built for people who want to arrive, but don't mind taking the scenic route.</p></div>
@@ -191,6 +255,54 @@
     const links = document.querySelector('.nav-links');
     menu.addEventListener('click', () => { const open = links.classList.toggle('open'); menu.setAttribute('aria-expanded', open); });
     links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+
+    const nav = document.querySelector('.nav'), bar = document.querySelector('.progress'), hero = document.querySelector('.hero'), phoneWrap = document.querySelector('.phone-wrap'), quote = document.querySelector('.quote');
+    let ticking = false;
+    function onScroll() {
+      const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+      nav.classList.toggle('scrolled', y > 40);
+      if (y < hero.offsetHeight) hero.style.setProperty('--sy', y);
+      const r = phoneWrap.getBoundingClientRect();
+      phoneWrap.style.setProperty('--pr', ((r.top + r.height / 2 - innerHeight / 2) / innerHeight * 10).toFixed(2));
+      const q = quote.getBoundingClientRect();
+      quote.style.setProperty('--qy', ((q.top + q.height / 2 - innerHeight / 2) * -.12).toFixed(1));
+      ticking = false;
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    const targets = '.stat, .section-head > *, .feature, .phone-wrap, .showcase-copy > *, .quote-inner > *, .faq-inner > div:first-child, details, .download-inner > *';
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll(targets).forEach(el => {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', Array.from(el.parentNode.children).indexOf(el) * 90 + 'ms');
+      io.observe(el);
+    });
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        counters.unobserve(e.target);
+        const el = e.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', t0 = performance.now();
+        const tick = (now) => {
+          const p = reduce ? 1 : Math.min((now - t0) / 1800, 1), v = end * (1 - Math.pow(1 - p, 3));
+          el.textContent = v.toFixed(dec) + suf;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => counters.observe(el));
+
+    document.querySelectorAll('.feature').forEach(card => card.addEventListener('pointermove', e => {
+      const b = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    }));
   </script>
 </body>
 </html>
