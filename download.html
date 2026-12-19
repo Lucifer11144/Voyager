@@ -105,7 +105,7 @@ html.intro-on #c1,html.intro-on #c2{--fg:#fff;--bg:#000}
 <symbol id="s-lay" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol><symbol id="s-sp" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol><symbol id="s-dn" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></symbol><symbol id="s-up" viewBox="0 0 24 24"><path d="M12 20V9m0 0-4 4m4-4 4 4M5 4h14"/></symbol><symbol id="s-cu" viewBox="0 0 24 24"><path d="m5 3 14 7-6 2-2 6L5 3Z"/></symbol><symbol id="s-st" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol><symbol id="s-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="s-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol></svg>
 <header><a class="brand pill liq" href="#top" data-mag><span class="gw"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span><span class="lt"><span class="logo"></span>Voyager</span></a>
 <nav class="pill"><a class="ll" href="#styles">Map styles</a><a class="ll" href="#why">Why Voyager</a><a class="ll" href="#get">Download</a></nav>
-<a id="gh" class="btn ghb liq rp" data-mag target="_blank" rel="noopener"><span class="gw"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span><span class="lt"><svg class="i"><use href="#s-st"/></svg>Star<em id="ghn">0</em></span></a>
+<a id="gh" class="btn ghb liq rp" data-mag target="_blank" rel="noopener"><span class="gw"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span><span class="lt"><svg class="i"><use href="#s-st"/></svg>Star</span></a>
 <div id="tt" class="tt pill" role="group" aria-label="Site theme"></div></header>
 <main id="top">
 <section class="hero"><canvas id="gs"></canvas><div class="wm"></div>
@@ -271,7 +271,7 @@ const t=e.target.closest('[data-tilt]');if(t&&!RM){const r=t.getBoundingClientRe
 $$('[data-tilt]').forEach(t=>t.addEventListener('pointerleave',()=>t.style.transform=''));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 // github stars count-up
-{let n=0;const el=$('#ghn'),f=()=>{n+=(GH.stars-n)*.07+.5;if(n>=GH.stars)n=GH.stars;el.textContent=n>=1000?(n/1000).toFixed(1)+'k':Math.round(n);if(n<GH.stars)requestAnimationFrame(f)};setTimeout(f,2400)}
+
 // gravity stars (hero) + topography (page)
 const gs=$('#gs'),g=gs.getContext('2d'),hero=$('.hero'),tp=$('#topo'),tg=tp.getContext('2d');let P=[],GW,GHt,TW,TH2;
 function size(){GW=gs.width=hero.clientWidth;GHt=gs.height=hero.clientHeight;TW=tp.width=innerWidth;TH2=tp.height=innerHeight;P=Array.from({length:Math.min(170,GW*GHt/8000|0)},()=>{const bx=(Math.random()-.5)*.3,by=(Math.random()-.5)*.3;return{x:Math.random()*GW,y:Math.random()*GHt,vx:bx,vy:by,bx,by,r:Math.random()*1.4+.4}});rc()}
